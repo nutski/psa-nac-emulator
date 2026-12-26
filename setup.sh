@@ -5,6 +5,7 @@
 #   setup.sh DUMP                 system, data partition, vehicle coding, compilers, factory screens
 #   setup.sh --mods [FEATURE]...  data/rootfs-mods: a copy of the system with nac_unchained installed in it by
 #                                 its own installer, then each FEATURE (a folder in nac_unchained's format)
+#   setup.sh --tools              only the compilers and the window's Python: all that can be made without a dump
 #   setup.sh --check              only checks this PC: kernel, bubblewrap, user namespaces, tools, Python modules
 #
 # Run it again after an interruption: finished steps are kept. Redo a step: delete what it made, run again.
@@ -138,6 +139,12 @@ case ${1:-} in
         [ $status = 0 ] || die "missing: see the lines above (docs/REQUIREMENTS.md)"
         echo "nothing missing for setup, cockpit, hmi and car"
         exit ;;
+    --tools)
+        tools
+        step data/venv-zig/.ziglang-0.17.1 zig
+        step data/venv-ui/.av-19.1.0 ui
+        say "ready without a dump: ./nac-emu cockpit --no-hmi --no-phone, ./nac-emu test cockpit"
+        exit ;;
     --mods)
         shift
         FEATURES=()
@@ -156,7 +163,7 @@ case ${1:-} in
         fi
         say "ready: data/rootfs-mods (installer's output: data/rootfs-mods.log)"
         exit ;;
-    '' | -*) sed -n '3,14p' "$0"; exit 2 ;;
+    '' | -*) sed -n '3,15p' "$0"; exit 2 ;;
 esac
 
 DUMP=$(realpath "$1")

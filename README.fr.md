@@ -122,6 +122,8 @@ Lancés pour la 0.1.2 (2026-12-26 ; la 0.1.3 ne change que la documentation, `./
 
 ## Démarrage rapide
 
+Sous Windows 11, dans WSL 2 : [windows/README.md](windows/README.md) (en anglais).
+
 1. **Outils** (Arch ; autres distributions : [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md)) :
 
    ```sh

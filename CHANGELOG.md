@@ -2,6 +2,13 @@
 
 Versions follow [semantic versioning](https://semver.org); the number is in the file `VERSION` and `./nac-emu version` prints it. Before 1.0.0, commands, file names and the dump's format may still change between minor versions.
 
+## Unreleased
+
+- **Windows 11.** `windows/nac-emu.cmd` installs the emulator in a WSL 2 distribution of its own and passes commands to it ([windows/README.md](windows/README.md)). Run without a dump only.
+- `setup --tools` makes what needs no dump: the compilers and the window's Python.
+- `.gitattributes` keeps the scripts' line ends in a clone made by Git for Windows.
+- The cluster's test of the dials view accepts the few levels by which the edges of the same letters vary.
+
 ## 0.1.3 (2026-12-26)
 
 Documentation only; the programs are those of 0.1.2.

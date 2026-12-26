@@ -6,7 +6,7 @@ usage() {
     cat >&2 <<'TXT'
 usage: nac-emu COMMAND [ARGS]
 
-  setup DUMP | --mods [FEATURE..] | --check   build the emulator's data from your dump    (setup.sh)
+  setup DUMP | --mods [FEATURE..] | --tools | --check   build the emulator's data from your dump    (setup.sh)
   cockpit [--no-hmi] [--no-phone] [--run DIR]   the window: NAC screen, keys, cluster, CAN bus  (cockpit/)
   hmi [--page P] [--stock] [--gpu] [--bind ..] [--preload ..] [--run CMD] [--coding ..] [--run-dir DIR] [PROGRAM..]
                                   the factory screens alone, driven through sockets          (hmi/)

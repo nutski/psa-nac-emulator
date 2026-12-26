@@ -122,6 +122,8 @@ Run for 0.1.2 (2026-12-26; 0.1.3 changes the documentation only, `./nac-emu test
 
 ## Quick start
 
+On Windows 11, in WSL 2: [windows/README.md](windows/README.md).
+
 1. **Tools** (Arch; other distributions: [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md)):
 
    ```sh

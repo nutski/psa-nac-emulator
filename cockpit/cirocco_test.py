@@ -296,8 +296,11 @@ class Images(unittest.TestCase):
             w.view = view
             w.settle()
             return w.grab().toImage()
-        self.assertEqual(picture("dials", True), picture("dials", False))
-        self.assertNotEqual(picture("minimal", True), picture("minimal", False))
+        def difference(view):       # largest of any colour channel; the edges of the same letters vary by a few levels
+            images = [picture(view, busy).convertToFormat(QImage.Format.Format_RGB32) for busy in (True, False)]
+            return max(abs(x - y) for x, y in zip(*(bytes(image.constBits()) for image in images)))
+        self.assertLessEqual(difference("dials"), 16)
+        self.assertGreater(difference("minimal"), 64)
 
 
 if __name__ == "__main__":
