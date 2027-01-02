@@ -29,4 +29,14 @@ Every other command is the one of the main [README](../README.md): `.\windows\na
 
 ## State
 
-Run on 2026-12-26 on Windows 11 with WSL 3.0.5 (kernel 6.18), **without a dump**: the install, the self-tests that need no dump, the cockpit window with the simulated car. Not run on Windows yet: `setup` with a dump, the factory screens, the whole system, Android Auto.
+Run on Windows 11 with WSL 3.0.5 (kernel 6.18), Ryzen 9 7950X3D, a dump of firmware 44.06.44.22 (1920x720 screen), on 2026-12-26 and 2027-01-01:
+
+| What | Result |
+|---|---|
+| `install`, from nothing | 98 s |
+| `setup DUMP` | 145 s |
+| `test` | all passed, the factory screens included |
+| `cockpit`, `hmi` | ready in 30 s; climate, driving, telephone, radio, applications and settings pages, touch, keys, simulated car |
+| `system --light` | ready in about 3 min; climate, driving and applications pages opened |
+
+Not run on Windows yet: `system` without `--light`, its window (run with `--headless`), `--gpu`, `setup --mods`, Android Auto, the examples.

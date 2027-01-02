@@ -4,7 +4,8 @@ Versions follow [semantic versioning](https://semver.org); the number is in the 
 
 ## Unreleased
 
-- **Windows 11.** `windows/nac-emu.cmd` installs the emulator in a WSL 2 distribution of its own and passes commands to it ([windows/README.md](windows/README.md)). Run without a dump only.
+- **Windows 11.** `windows/nac-emu.cmd` installs the emulator in a WSL 2 distribution of its own and passes commands to it ([windows/README.md](windows/README.md)). Run with a dump of firmware 44.06.44.22.
+- **Whole system in WSL 2.** The kernel of the virtual machine no longer write protects its modules (`rodata=off`), and the machine has two processors there instead of eight: with `--light`, ready in about 3 minutes instead of 10. On Linux, `rodata=off` was not measured.
 - `setup --tools` makes what needs no dump: the compilers and the window's Python.
 - `.gitattributes` keeps the scripts' line ends in a clone made by Git for Windows.
 - The cluster's test of the dials view accepts the few levels by which the edges of the same letters vary.

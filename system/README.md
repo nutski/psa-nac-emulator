@@ -27,7 +27,7 @@ armhf packages, downloaded from snapshot.debian.org and checked against its inde
 
 Several systems can run at once, each with its own `--run-dir` (then `guest.py -d RUNDIR`); a start in a run directory
 that another system uses is refused (`virtual-nac: … is in use by another system`, lock `RUNDIR.lock`). `NAC_SMP` and `NAC_MEM`
-size the virtual machine: 8 processors and 2048 MiB by default, which already fills an 8-core PC; a smaller one
+size the virtual machine: 8 processors (2 in WSL 2, where more are slower) and 2048 MiB by default, which already fills an 8-core PC; a smaller one
 starts more slowly. At each start `guest/` is copied to `RUNDIR/guest`, which the NAC sees at `/qemu` (read-only):
 put your files, and an executable `start.sh` that runs at each boot (bind mounts go there), in `guest/` before the
 start, or in `RUNDIR/guest` while the system runs. `NAC_LOCK=FILE` makes a start wait until no other system

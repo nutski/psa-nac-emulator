@@ -214,7 +214,7 @@ Some sections of the folder READMEs use three features: `50_AA_Climate`, `51_Set
 | `NAC_P2` | `system` | `data/p2.img` | the data partition image |
 | `NAC_SNAPSHOT` | `system` | `on` | `off` keeps the guest's writes in the images ([system/README.md](system/README.md)) |
 | `NAC_APPEND` | `system` | empty | added to the kernel command line of the virtual machine |
-| `NAC_SMP`, `NAC_MEM` | `system` | `8`, `2048` | processors and memory (MiB) of the virtual machine |
+| `NAC_SMP`, `NAC_MEM` | `system` | `8` (`2` in WSL 2), `2048` | processors and memory (MiB) of the virtual machine |
 | `NAC_NET_PORTS` | `system --net` | `5288` | TCP ports of the PC that lead to the NAC, as `PORT` or `PC_PORT:NAC_PORT` |
 | `NAC_LOCK` | `system` | unset | a file: a start waits until no other system started with the same file runs |
 | `NAC_GPU` | `hmi`, `cockpit` | unset | `1`: the factory screens draw with the PC's graphics card, as `hmi --gpu` |

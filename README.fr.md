@@ -214,7 +214,7 @@ Certaines sections des README des dossiers utilisent trois fonctions : `50_AA_Cl
 | `NAC_P2` | `system` | `data/p2.img` | l'image de la partition de données |
 | `NAC_SNAPSHOT` | `system` | `on` | `off` conserve dans les images les écritures du système invité ([system/README.md](system/README.md)) |
 | `NAC_APPEND` | `system` | vide | ajouté à la ligne de commande du noyau de la machine virtuelle |
-| `NAC_SMP`, `NAC_MEM` | `system` | `8`, `2048` | processeurs et mémoire (MiB) de la machine virtuelle |
+| `NAC_SMP`, `NAC_MEM` | `system` | `8` (`2` dans WSL 2), `2048` | processeurs et mémoire (MiB) de la machine virtuelle |
 | `NAC_NET_PORTS` | `system --net` | `5288` | ports TCP du PC qui mènent au NAC, sous la forme `PORT` ou `PC_PORT:NAC_PORT` |
 | `NAC_LOCK` | `system` | non définie | un fichier : un démarrage attend qu'aucun autre système lancé avec le même fichier ne tourne |
 | `NAC_GPU` | `hmi`, `cockpit` | non définie | `1` : les écrans d'usine dessinent avec la carte graphique du PC, comme `hmi --gpu` |

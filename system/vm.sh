@@ -19,9 +19,13 @@ if [ -e "$guest/net" ]; then
 fi
 # NAC_SNAPSHOT=off keeps the guest's writes in the images (only with your own copy of this directory)
 drive() { echo "-drive if=none,id=$1,file=$2,format=raw,snapshot=${NAC_SNAPSHOT:-on} -device virtio-blk-pci,drive=$1,serial=$1"; }
-exec nice -n 10 qemu-system-arm -M virt,highmem=off -cpu cortex-a15 -smp "${NAC_SMP:-8}" -m "${NAC_MEM:-2048}" -accel tcg,thread=multi $nic -no-reboot \
+# rodata=off: freeing the start-up code of a write protected module makes the kernel flush up to 1 GiB of addresses page
+# by page, and each flush wakes every processor of the virtual machine: minutes lost in WSL 2, with "CPU stuck" messages
+# in WSL 2 waking a thread costs more, and every processor is woken by every flush: two are faster than eight there
+if grep -qi microsoft /proc/version; then smp=2; else smp=8; fi
+exec nice -n 10 qemu-system-arm -M virt,highmem=off -cpu cortex-a15 -smp "${NAC_SMP:-$smp}" -m "${NAC_MEM:-2048}" -accel tcg,thread=multi $nic -no-reboot \
     -kernel "$here/img/vmlinuz" -initrd "$here/img/initrd.gz" -dtb "$here/img/nac.dtb" \
-    -append "console=ttyAMA0 loglevel=5 panic=5 net.ifnames=0 fbcon=map:9 vt.global_cursor_default=0 video=Virtual-1:1920x720 ${NAC_APPEND:-}" \
+    -append "console=ttyAMA0 loglevel=5 panic=5 net.ifnames=0 fbcon=map:9 vt.global_cursor_default=0 video=Virtual-1:1920x720 rodata=off ${NAC_APPEND:-}" \
     $(drive root "$root") $(drive emmc1 "$here/img/p1.img") $(drive emmc2 "$p2") $(drive emmc3 "$here/img/p3.img") $(drive nba "$here/img/nba.img") \
     -fsdev local,id=qemu,path="$guest",security_model=none,readonly=on -device virtio-9p-pci,fsdev=qemu,mount_tag=qemu \
     -fsdev local,id=out,path="$run/out",security_model=none -device virtio-9p-pci,fsdev=out,mount_tag=out \
